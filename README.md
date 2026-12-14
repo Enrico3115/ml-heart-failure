@@ -1,51 +1,51 @@
-# Heart Failure Prediction — Classificação com Machine Learning
+# Heart Failure Prediction — Machine Learning Classification
 
-Projeto de Machine Learning voltado para **classificação binária** de risco de doença/insuficiência cardíaca (`HeartDisease`) a partir de indicadores clínicos e demográficos de pacientes, utilizando o conjunto de dados [Heart Failure Prediction Dataset](https://www.kaggle.com/datasets/fedesoriano/heart-failure-prediction) disponibilizado no Kaggle.
+Machine Learning project focused on **binary classification** of heart disease/failure risk (`HeartDisease`) based on clinical and demographic patient indicators, using the [Heart Failure Prediction Dataset](https://www.kaggle.com/datasets/fedesoriano/heart-failure-prediction) available on Kaggle.
 
-> **Aviso:** Este projeto tem finalidade estritamente educacional e de estudo em Ciência de Dados, não devendo ser utilizado para diagnóstico ou tomada de decisão médica.
+> **Disclaimer:** This project is strictly for educational and Data Science study purposes and should not be used for medical diagnosis or clinical decision-making.
 
-## Sobre o Dataset
+## About the Dataset
 
-- **Fonte:** [Kaggle — Heart Failure Prediction Dataset (`fedesoriano/heart-failure-prediction`)](https://www.kaggle.com/datasets/fedesoriano/heart-failure-prediction)
-- **Origem dos dados:** Combinação de 5 bases públicas de doenças cardíacas (*Cleveland*, *Hungarian*, *Switzerland*, *Long Beach VA* e *Stalog*), sem duplicatas.
-- **Dimensões:** 918 registros e 12 colunas (11 variáveis preditoras e 1 variável alvo).
+- **Source:** [Kaggle — Heart Failure Prediction Dataset (`fedesoriano/heart-failure-prediction`)](https://www.kaggle.com/datasets/fedesoriano/heart-failure-prediction)
+- **Data origin:** Combination of 5 public heart disease datasets (*Cleveland*, *Hungarian*, *Switzerland*, *Long Beach VA*, and *Stalog*), with duplicates removed.
+- **Dimensions:** 918 records and 12 columns (11 predictor features and 1 target variable).
 
-### Dicionário de Variáveis
+### Data Dictionary
 
-| Coluna | Tipo | Descrição |
+| Column | Type | Description |
 | --- | --- | --- |
-| `Age` | Numérica | Idade do paciente (em anos). |
-| `Sex` | Categórica | Sexo do paciente (`M`: Masculino, `F`: Feminino). |
-| `ChestPainType` | Categórica | Tipo de dor no peito (`TA`: Angina Típica, `ATA`: Angina Atípica, `NAP`: Dor Não-Anginosa, `ASY`: Assintomático). |
-| `RestingBP` | Numérica | Pressão arterial em repouso (mm Hg). |
-| `Cholesterol` | Numérica | Colesterol sérico (mg/dl). |
-| `FastingBS` | Binária | Glicemia em jejum (`1`: > 120 mg/dl; `0`: caso contrário). |
-| `RestingECG` | Categórica | Resultado do eletrocardiograma em repouso (`Normal`, `ST`: anormalidade de onda ST-T, `LVH`: hipertrofia ventricular esquerda). |
-| `MaxHR` | Numérica | Frequência cardíaca máxima atingida (entre 60 e 202). |
-| `ExerciseAngina` | Categórica | Angina induzida por exercício (`Y`: Sim, `N`: Não). |
-| `Oldpeak` | Numérica | Depressão do segmento ST induzida por exercício em relação ao repouso. |
-| `ST_Slope` | Categórica | Inclinação do segmento ST no pico do exercício (`Up`: ascendente, `Flat`: plano, `Down`: descendente). |
-| `HeartDisease` *(alvo)* | Binária | Classe alvo indicando presença de doença cardíaca (`1`: doença cardíaca, `0`: normal). |
+| `Age` | Numerical | Patient's age (in years). |
+| `Sex` | Categorical | Patient's sex (`M`: Male, `F`: Female). |
+| `ChestPainType` | Categorical | Chest pain type (`TA`: Typical Angina, `ATA`: Atypical Angina, `NAP`: Non-Anginal Pain, `ASY`: Asymptomatic). |
+| `RestingBP` | Numerical | Resting blood pressure (mm Hg). |
+| `Cholesterol` | Numerical | Serum cholesterol (mg/dl). |
+| `FastingBS` | Binary | Fasting blood sugar (`1`: > 120 mg/dl; `0`: otherwise). |
+| `RestingECG` | Categorical | Resting electrocardiogram results (`Normal`, `ST`: ST-T wave abnormality, `LVH`: left ventricular hypertrophy). |
+| `MaxHR` | Numerical | Maximum heart rate achieved (between 60 and 202). |
+| `ExerciseAngina` | Categorical | Exercise-induced angina (`Y`: Yes, `N`: No). |
+| `Oldpeak` | Numerical | ST depression induced by exercise relative to rest. |
+| `ST_Slope` | Categorical | Slope of the peak exercise ST segment (`Up`: upsloping, `Flat`: flat, `Down`: downsloping). |
+| `HeartDisease` *(target)* | Binary | Target class indicating the presence of heart disease (`1`: heart disease, `0`: normal). |
 
-## Estrutura do Projeto
+## Project Structure
 
 ```text
 ml-heart-failure/
-├── data/                               # Dataset baixado do Kaggle (ignorado pelo Git)
-├── models/                             # Modelos treinados serializados (.joblib, ignorado pelo Git)
+├── data/                               # Dataset downloaded from Kaggle (ignored by Git)
+├── models/                             # Serialized trained models (.joblib, ignored by Git)
 ├── notebooks/
-│   └── heart_failure_prediction.ipynb  # EDA, pré-processamento, treinamento e avaliação
+│   └── heart_failure_prediction.ipynb  # EDA, preprocessing, training, and evaluation
 ├── src/
 │   ├── __init__.py
-│   └── download_data.py                # Autenticação e download automático via API do Kaggle
+│   └── download_data.py                # Authentication and automated download via Kaggle API
 ├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
 
-## Configuração do Ambiente
+## Environment Setup
 
-### 1. Criar e ativar o ambiente virtual
+### 1. Create and activate the virtual environment
 
 ```bash
 python -m venv venv
@@ -63,49 +63,49 @@ python -m venv venv
 source venv/bin/activate
 ```
 
-### 2. Instalar as dependências
+### 2. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Configurar credenciais da API do Kaggle
+### 3. Configure Kaggle API credentials
 
-O carregamento dos dados utiliza `python-dotenv` e a API oficial do Kaggle em `src/download_data.py`.
+Data loading uses `python-dotenv` and the official Kaggle API in `src/download_data.py`.
 
-1. Acesse sua conta no Kaggle, vá em **Settings → API** e gere um token de acesso.
-2. Crie um arquivo `.env` na raiz do projeto (este arquivo já está listado no `.gitignore` para não expor credenciais):
+1. Log in to your Kaggle account, go to **Settings → API**, and generate an access token.
+2. Create a `.env` file in the project root (this file is already listed in `.gitignore` to avoid exposing credentials):
 
 ```env
-KAGGLE_API_TOKEN=seu_token_do_kaggle_aqui
+KAGGLE_API_TOKEN=your_kaggle_token_here
 ```
 
-> Caso utilize o formato legado de credenciais do Kaggle, configure `KAGGLE_USERNAME` e `KAGGLE_KEY` no arquivo `.env`.
+> If you use the legacy Kaggle credentials format, set `KAGGLE_USERNAME` and `KAGGLE_KEY` in the `.env` file.
 
-## Como Executar
+## How to Run
 
-1. Com o ambiente virtual ativado, inicie o JupyterLab (ou abra o notebook diretamente no VS Code selecionando o kernel `venv`):
+1. With the virtual environment activated, launch JupyterLab (or open the notebook directly in VS Code by selecting the `venv` kernel):
 
 ```bash
 jupyter lab
 ```
 
-2. Abra o arquivo `notebooks/heart_failure_prediction.ipynb` e execute as células em ordem.
-3. A função `fetch_and_load_data` (em `src/download_data.py`) autentica na API do Kaggle, realiza o download de `heart.csv` para a pasta `data/` e retorna o `DataFrame` pronto para análise.
+2. Open `notebooks/heart_failure_prediction.ipynb` and run the cells in order.
+3. The `fetch_and_load_data` function (in `src/download_data.py`) authenticates with the Kaggle API, downloads `heart.csv` into the `data/` folder, and returns the `DataFrame` ready for analysis.
 
-## Etapas do Fluxo de Machine Learning
+## Machine Learning Workflow
 
-1. **Aquisição de Dados:** Download automatizado do dataset via Kaggle API.
-2. **Análise Exploratória (EDA):** Inspeção de distribuições, valores ausentes ou inconsistentes (como zeros em `Cholesterol` e `RestingBP`), correlações e balanceamento da classe alvo.
-3. **Pré-processamento:** Separação estratificada entre treino e teste, tratamento de inconsistências, codificação de variáveis categóricas e escalonamento de variáveis numéricas em pipelines do `scikit-learn`.
-4. **Modelagem e Comparação:** Treinamento e validação cruzada de algoritmos de classificação (como Regressão Logística, Random Forest, Gradient Boosting, SVM e KNN).
-5. **Avaliação e Ajuste Fino:** Otimização de hiperparâmetros e análise de métricas adequadas ao domínio clínico, com foco em **Recall** (minimização de falsos negativos), **Precision**, **F1-Score**, **ROC-AUC** e **Matriz de Confusão**.
-6. **Exportação do Modelo:** Salvamento do pipeline treinado em `models/` com `joblib`.
+1. **Data Acquisition:** Automated dataset download via the Kaggle API.
+2. **Exploratory Data Analysis (EDA):** Inspection of distributions, missing or inconsistent values (such as zeros in `Cholesterol` and `RestingBP`), correlations, and target class balance.
+3. **Preprocessing:** Stratified train-test split, handling of inconsistencies, categorical variable encoding, and numerical feature scaling using `scikit-learn` pipelines.
+4. **Modeling and Comparison:** Training and cross-validation of classification algorithms (such as Logistic Regression, Random Forest, Gradient Boosting, SVM, and KNN).
+5. **Evaluation and Fine-Tuning:** Hyperparameter tuning and analysis of metrics suited to the clinical domain, focusing on **Recall** (minimizing false negatives), **Precision**, **F1-Score**, **ROC-AUC**, and the **Confusion Matrix**.
+6. **Model Export:** Saving the trained pipeline in `models/` using `joblib`.
 
-## Principais Bibliotecas
+## Key Libraries
 
-- **Aquisição e configuração:** `kaggle`, `python-dotenv`
-- **Manipulação e análise numérica:** `pandas`, `numpy`, `scipy`
-- **Visualização:** `matplotlib`, `seaborn`
-- **Machine Learning e serialização:** `scikit-learn`, `joblib`
-- **Ambiente interativo:** `jupyterlab`, `notebook`, `ipykernel`
+- **Acquisition and configuration:** `kaggle`, `python-dotenv`
+- **Data manipulation and numerical analysis:** `pandas`, `numpy`, `scipy`
+- **Visualization:** `matplotlib`, `seaborn`
+- **Machine Learning and serialization:** `scikit-learn`, `joblib`
+- **Interactive environment:** `jupyterlab`, `notebook`, `ipykernel`
