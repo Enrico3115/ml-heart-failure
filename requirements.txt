@@ -1,0 +1,21 @@
+# Aquisição de dados e variáveis de ambiente
+kaggle
+python-dotenv
+
+# Manipulação de dados e computação científica
+numpy
+pandas
+scipy
+
+# Visualização de dados
+matplotlib
+seaborn
+
+# Machine Learning e serialização de modelos
+scikit-learn
+joblib
+
+# Notebooks e execução interativa
+jupyterlab
+notebook
+ipykernel
